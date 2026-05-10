@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guangdong Golden Shine Limited — Apparel Manufacturer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E8A000;
+    --gold-light: #F5C842;
+    --gold-pale: #FDF3D0;
+    --black: #0A0A0A;
+    --off-white: #F8F5F0;
+    --warm-gray: #8C8680;
+    --dark-gray: #1C1A17;
+    --mid-gray: #3A3630;
+    --text: #1C1A17;
+    --border: rgba(232,160,0,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,160,0,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 900;
+    color: var(--black);
+  }
+  .nav-logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 13px;
+    color: #fff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--black);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,160,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,0,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(232,160,0,0.12) 0%, transparent 70%);
+    top: -150px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-bg-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,160,0,0.07) 0%, transparent 70%);
+    bottom: 100px; left: 5%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 120px 5vw 80px;
+    max-width: 1400px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-left { display: flex; flex-direction: column; }
+
+  /* ─── HERO IMAGE ─── */
+  .hero-image-col {
+    position: relative;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .hero-image-frame {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    max-height: 82vh;
+    width: 100%;
+  }
+
+  .hero-image-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.82) contrast(1.08) saturate(0.85);
+    display: block;
+    transition: transform 8s ease;
+  }
+  .hero-image-frame:hover img { transform: scale(1.04); }
+
+  /* Gold border accent */
+  .hero-image-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(232,160,0,0.25);
+    border-radius: 4px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Bottom gradient for the overlay chips */
+  .hero-image-frame::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(to top, rgba(10,10,10,0.88) 0%, transparent 100%);
+    z-index: 1;
+  }
+
+  /* Corner brackets on col wrapper, aligned to frame edges */
+  .hero-img-corner {
+    position: absolute;
+    top: 0; right: 0;
+    width: 56px; height: 56px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    border-radius: 0 4px 0 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .hero-img-corner-bl {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 56px; height: 56px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 0 0 4px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Floating chips on image */
+  .hero-img-overlays {
+    position: absolute;
+    bottom: 28px; left: 24px; right: 24px;
+    z-index: 3;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .hero-img-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(10,10,10,0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(232,160,0,0.3);
+    border-radius: 3px;
+    padding: 10px 16px;
+    align-self: flex-start;
+  }
+  .hero-img-chip-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2.5s ease infinite;
+  }
+  .hero-img-chip-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+  .hero-img-chip-text strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* Badge floating top-left of image */
+  .hero-img-badge {
+    position: absolute;
+    top: 24px; left: 24px;
+    z-index: 3;
+    background: var(--gold);
+    color: var(--black);
+    padding: 8px 14px;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,160,0,0.12);
+    border: 1px solid rgba(232,160,0,0.3);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 2px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: #fff;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease 0.35s both;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-headline .line-indent {
+    display: block;
+    padding-left: 0;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.8s ease 0.5s both;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    animation: fadeUp 0.8s ease 0.65s both;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(232,160,0,0.35);
+  }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .btn-ghost {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    padding: 16px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(232,160,0,0.5);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px;
+    margin-top: 52px;
+    animation: fadeUp 0.8s ease 0.8s both;
+    padding-top: 36px;
+    border-top: 1px solid rgba(232,160,0,0.15);
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 32px; left: 5vw;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.3);
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease 1s both;
+    z-index: 3;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: rgba(232,160,0,0.4);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-section {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 18px 0;
+  }
+  .marquee-track {
+    display: flex;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    display: inline-flex; align-items: center; gap: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0 24px;
+  }
+  .marquee-track span::after {
+    content: '◆';
+    font-size: 8px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5vw;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--black);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding: 120px 0;
+    background: var(--off-white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 64px;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-values {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .value-chip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .value-chip:hover { border-color: var(--gold); transform: translateX(4px); }
+  .value-chip svg { color: var(--gold); flex-shrink: 0; }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-card-main {
+    background: var(--dark-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  /* Gold border inset */
+  .about-card-main::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 1px solid rgba(232,160,0,0.3);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .about-card-photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: brightness(0.72) contrast(1.12) saturate(0.78);
+    transition: transform 9s ease;
+    display: block;
+  }
+  .about-card-main:hover .about-card-photo { transform: scale(1.06); }
+  .about-card-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(
+        to top,
+        rgba(10,10,10,0.96) 0%,
+        rgba(10,10,10,0.55) 45%,
+        rgba(10,10,10,0.1) 100%
+      );
+    z-index: 1;
+  }
+  /* Top caption chip */
+  .about-card-caption {
+    position: absolute;
+    top: 20px; left: 20px;
+    z-index: 3;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(10,10,10,0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(232,160,0,0.35);
+    border-radius: 3px;
+    padding: 8px 14px;
+  }
+  .about-card-caption-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2.2s ease infinite;
+  }
+  .about-card-caption-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+  /* Stat pills row above the big number */
+  .about-card-pills {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 20px;
+    position: relative; z-index: 2;
+  }
+  .about-card-pill {
+    background: rgba(232,160,0,0.15);
+    border: 1px solid rgba(232,160,0,0.3);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+  .about-card-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, transparent 40%, rgba(10,10,10,0.85) 100%),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(232,160,0,0.04) 0px, rgba(232,160,0,0.04) 1px,
+        transparent 1px, transparent 12px
+      );
+  }
+  .about-card-content { position: relative; z-index: 2; }
+  .about-card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 88px; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.95;
+    text-shadow: 0 4px 30px rgba(232,160,0,0.3);
+  }
+  .about-card-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .about-badge {
+    position: absolute;
+    top: -20px; right: -20px;
+    background: var(--gold);
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px;
+    box-shadow: 0 8px 30px rgba(232,160,0,0.4);
+  }
+  .about-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900;
+    color: var(--black); line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 9px; font-weight: 600;
+    color: var(--black); letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ─── CAPABILITIES ─── */
+  #capabilities {
+    padding: 120px 0;
+    background: var(--dark-gray);
+  }
+  #capabilities .section-title { color: #fff; }
+
+  .cap-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .cap-header p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .cap-card {
+    background: var(--mid-gray);
+    padding: 40px 36px;
+    transition: background 0.3s, transform 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .cap-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .cap-card:hover { background: #2a2620; transform: translateY(-4px); }
+  .cap-card:hover::before { width: 100%; }
+
+  .cap-icon {
+    width: 52px; height: 52px;
+    background: rgba(232,160,0,0.1);
+    border: 1px solid rgba(232,160,0,0.2);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+    color: var(--gold);
+    font-size: 22px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .cap-card:hover .cap-icon {
+    background: rgba(232,160,0,0.18);
+    border-color: rgba(232,160,0,0.5);
+  }
+
+  .cap-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .cap-desc {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  /* ─── PROCESS ─── */
+  #process {
+    padding: 120px 0;
+    background: var(--off-white);
+  }
+
+  .process-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+  .process-header p {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    font-weight: 300;
+  }
+
+  .process-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 60px;
+  }
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(232,160,0,0.2));
+  }
+
+  .process-step {
+    padding: 0 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-bubble {
+    width: 72px; height: 72px;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 28px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .process-step:hover .step-bubble {
+    background: var(--gold);
+    transform: scale(1.1);
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .process-step:hover .step-num { color: var(--black); }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 13px; line-height: 1.7;
+    color: var(--warm-gray);
+    font-weight: 300;
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    padding: 120px 0;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .why-left .section-title { color: #fff; }
+  .why-left p {
+    margin-top: 24px;
+    font-size: 16px; line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  .why-left .btn-primary { margin-top: 40px; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .why-item {
+    background: var(--dark-gray);
+    padding: 32px 28px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .why-item:hover {
+    border-color: var(--gold);
+    background: #1f1d1a;
+  }
+  .why-item-icon {
+    font-size: 28px; margin-bottom: 16px;
+  }
+  .why-item-title {
+    font-size: 15px; font-weight: 600;
+    color: #fff; margin-bottom: 10px;
+  }
+  .why-item-desc {
+    font-size: 13px; line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+
+  /* ─── CLIENTS ─── */
+  #clients {
+    padding: 100px 0;
+    background: var(--off-white);
+  }
+  .clients-header { text-align: center; margin-bottom: 60px; }
+
+  .clients-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+  }
+  .client-logo {
+    flex: 0 0 calc(100%/6);
+    display: flex; align-items: center; justify-content: center;
+    padding: 36px 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .client-logo:hover { background: #fff; border-color: var(--border); }
+  .client-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.25);
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+    text-align: center;
+  }
+  .client-logo:hover .client-logo-text { color: var(--text); }
+
+  /* ─── FACTORIES ─── */
+  #factories {
+    padding: 120px 0;
+    background: var(--dark-gray);
+  }
+  #factories .section-title { color: #fff; }
+
+  .factories-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .factories-header p {
+    font-size: 16px; line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  .factory-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .factory-card {
+    background: var(--mid-gray);
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .factory-card:hover { background: #2d2a26; }
+  .factory-card-flag {
+    font-size: 40px; margin-bottom: 24px;
+  }
+  .factory-card-country {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .factory-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .factory-card-desc {
+    font-size: 14px; line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .factory-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .factory-tag {
+    background: rgba(232,160,0,0.1);
+    border: 1px solid rgba(232,160,0,0.2);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+  .factory-card-accent {
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,160,0,0.08) 0%, transparent 70%);
+  }
+
+  /* ─── CTA ─── */
+  #cta {
+    padding: 140px 0;
+    background: var(--off-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(232,160,0,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    border-radius: 2px;
+    margin-bottom: 36px;
+  }
+  .cta-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5.5vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 28px;
+  }
+  .cta-headline em { font-style: italic; color: var(--gold); }
+  .cta-sub {
+    font-size: 17px; line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 480px;
+    margin: 0 auto 52px;
+    font-weight: 300;
+  }
+  .cta-actions {
+    display: flex; gap: 16px;
+    justify-content: center; flex-wrap: wrap;
+  }
+
+  .contact-strip {
+    margin-top: 80px;
+    display: flex; justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    color: var(--warm-gray);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--gold); }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-item:hover .contact-icon {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 60px 5vw 36px;
+    border-top: 1px solid rgba(232,160,0,0.12);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: #fff;
+  }
+  .footer-logo-text span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 12px; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .footer-links {
+    display: flex; gap: 32px; list-style: none; flex-wrap: wrap;
+  }
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.35);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex; justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+  }
+  .footer-address {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    text-align: right;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.30s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; padding-top: 100px; }
+    .hero-image-col { order: -1; }
+    .hero-image-frame { aspect-ratio: 16/9; max-height: 300px; }
+    .about-grid, .cap-header, .why-inner, .factories-header,
+    .factories-grid, .cap-grid { grid-template-columns: 1fr; }
+    .cap-grid { grid-template-columns: 1fr 1fr; }
+    .process-timeline { grid-template-columns: 1fr 1fr; }
+    .process-timeline::before { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .hero-stats { margin-top: 32px; flex-wrap: wrap; gap: 24px; }
+    .hero-stat { text-align: left; }
+    .factory-cards { grid-template-columns: 1fr; }
+    .client-logo { flex: 0 0 calc(100%/3); }
+    .about-badge { top: -10px; right: -10px; }
+    .factories-header { gap: 32px; }
+    .cap-header { gap: 32px; }
+    .hero-scroll-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">GS</div>
+    <div class="nav-logo-text">Golden <span>Shine</span><br>Limited</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#factories">Factories</a></li>
+    <li><a href="#cta" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow-2"></div>
+  <div class="hero-content">
+
+    <!-- LEFT: Text -->
+    <div class="hero-left">
+      <div class="hero-tag">Premium Apparel Manufacturer · Guangdong, China</div>
+      <h1 class="hero-headline">
+        Where Vision<br>
+        Becomes
+        <em class="line-indent">Garment.</em>
+      </h1>
+      <p class="hero-sub">Premium manufacturing for emerging brands and established labels — agile production, low MOQs, uncompromising quality.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">
+          Start a Partnership
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#capabilities" class="btn-ghost">See Capabilities</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Workers in Cambodia</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">50</div>
+          <div class="hero-stat-label">Min. MOQ / Style</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2</div>
+          <div class="hero-stat-label">Factory Locations</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Factory Image -->
+    <div class="hero-image-col">
+      <div class="hero-img-corner"></div>
+      <div class="hero-img-corner-bl"></div>
+      <div class="hero-image-frame">
+        <div class="hero-img-badge">Guangdong · Est. Factory</div>
+        <img
+          src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?w=1200&q=85&auto=format&fit=crop&crop=center"
+          alt="Apparel factory production floor with sewing machines and garments"
+          loading="eager"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&q=85&auto=format&fit=crop';"
+        />
+        <div class="hero-img-overlays">
+          <div class="hero-img-chip">
+            <div class="hero-img-chip-dot"></div>
+            <div class="hero-img-chip-text"><strong>Live Production</strong> · Foshan, Guangdong</div>
+          </div>
+          <div class="hero-img-chip">
+            <div class="hero-img-chip-dot" style="animation-delay:0.8s;"></div>
+            <div class="hero-img-chip-text">Automated Cutting · Precision Stitching · QC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span>Woven Shirts</span><span>Cut & Sew Knits</span><span>Technical Outerwear</span>
+    <span>Elevated Knitwear</span><span>Trousers & Bottoms</span><span>Private Labeling</span>
+    <span>Custom Embroidery</span><span>Low MOQs</span><span>Global Shipping</span>
+    <span>Quality Assurance</span><span>Fabric Sourcing</span><span>DTC Ready</span>
+    <span>Woven Shirts</span><span>Cut & Sew Knits</span><span>Technical Outerwear</span>
+    <span>Elevated Knitwear</span><span>Trousers & Bottoms</span><span>Private Labeling</span>
+    <span>Custom Embroidery</span><span>Low MOQs</span><span>Global Shipping</span>
+    <span>Quality Assurance</span><span>Fabric Sourcing</span><span>DTC Ready</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">01 — About Us</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2 class="section-title">A manufacturing partner that <em>actually</em> gets it.</h2>
+        <p style="margin-top:32px;"><strong>Guangdong Golden Shine Limited</strong> is a premium apparel manufacturing partner based in Foshan, Guangdong — dedicated to bridging the gap between visionary design and commercial production.</p>
+        <p>We specialize in helping <strong>emerging brands, established labels, and DTC companies</strong> bring their collections to life with uncompromising quality and flexibility. Our agile production model allows clients to launch faster, test markets confidently, and scale seamlessly.</p>
+        <p>Every project is approached collaboratively — with open communication, proactive support, and a commitment to turning creative vision into market-ready reality.</p>
+        <div class="about-values">
+          <div class="value-chip">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Quality First
+          </div>
+          <div class="value-chip">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            True Partnership
+          </div>
+          <div class="value-chip">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Agile Production
+          </div>
+          <div class="value-chip">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            Integrity Always
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-delay-1">
+        <div class="about-card-main">
+          <!-- Caption chip top-left -->
+          <div class="about-card-caption">
+            <div class="about-card-caption-dot"></div>
+            <div class="about-card-caption-text">Production Floor · Guangdong</div>
+          </div>
+          <!-- Factory photo -->
+          <img
+            class="about-card-photo"
+            src="https://images.unsplash.com/photo-1567891568263-62f693ddef60?w=900&q=85&auto=format&fit=crop&crop=center"
+            alt="Factory workers at sewing machines in a large apparel production facility"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=85&auto=format&fit=crop';"
+          />
+          <div class="about-card-overlay"></div>
+          <!-- Pills + stat -->
+          <div class="about-card-content">
+            <div class="about-card-pills">
+              <span class="about-card-pill">500+ Workers</span>
+              <span class="about-card-pill">Automated Cutting</span>
+              <span class="about-card-pill">Precision QC</span>
+            </div>
+            <div class="about-card-number">15+</div>
+            <div class="about-card-text">Years of manufacturing excellence</div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">6</div>
+          <div class="about-badge-text">Brand<br>Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="section-inner">
+    <div class="cap-header">
+      <div class="reveal">
+        <div class="section-label" style="--gold:#E8A000; filter: none;">02 — What We Make</div>
+        <h2 class="section-title">Full-spectrum <em>product</em> expertise.</h2>
+      </div>
+      <p class="reveal reveal-delay-1">From tailored wovens and technical outerwear to elevated knitwear and cut-and-sew — we manufacture across every category, with the same level of precision and care.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-card reveal">
+        <div class="cap-icon">👔</div>
+        <div class="cap-title">Woven Shirts & Blouses</div>
+        <div class="cap-desc">Expert collars, crisp plackets, and tailored silhouettes. Both casual and formal shirts produced with premium construction and flawless drape.</div>
+      </div>
+      <div class="cap-card reveal reveal-delay-1">
+        <div class="cap-icon">👖</div>
+        <div class="cap-title">Trousers, Shorts & Bottoms</div>
+        <div class="cap-desc">Structured chinos and tailored trousers to skirts and skorts — focused on fit, comfort, and movement in denim, twill, and cotton blends.</div>
+      </div>
+      <div class="cap-card reveal reveal-delay-2">
+        <div class="cap-icon">🧥</div>
+        <div class="cap-title">Technical Outerwear</div>
+        <div class="cap-desc">Weather-resistant jackets, coats, and windbreakers with functional design elements including taping, lining, and premium zippers.</div>
+      </div>
+      <div class="cap-card reveal">
+        <div class="cap-icon">👕</div>
+        <div class="cap-title">Cut & Sew Knits</div>
+        <div class="cap-desc">T-shirts, polos, and sweatshirts produced on automated stitching machines for superior quality — combining comfort and durability.</div>
+      </div>
+      <div class="cap-card reveal reveal-delay-1">
+        <div class="cap-icon">🧶</div>
+        <div class="cap-title">Elevated Knitwear</div>
+        <div class="cap-desc">Fine-gauge jerseys to complex sweaters — our knitwear emphasizes craftsmanship, texture, and exceptional hand-feel.</div>
+      </div>
+      <div class="cap-card reveal reveal-delay-2">
+        <div class="cap-icon">✨</div>
+        <div class="cap-title">Custom Branding</div>
+        <div class="cap-desc">Full customization including embroidery, printing, woven labels, hangtags, and complete private label packaging for your brand.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="process-header reveal">
+      <div class="section-label" style="justify-content:center;">03 — How We Work</div>
+      <h2 class="section-title" style="color:var(--black);">From tech pack to <em>shipment</em>.</h2>
+      <p>Our streamlined 4-step process ensures every collection is produced to the highest standard — on time, every time.</p>
+    </div>
+    <div class="process-timeline">
+      <div class="process-step reveal">
+        <div class="step-bubble"><div class="step-num">1</div></div>
+        <div class="step-title">Design & Development</div>
+        <div class="step-desc">We work with your tech packs or designs to create flawless prototypes and detailed samples, perfecting every detail before production.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-bubble"><div class="step-num">2</div></div>
+        <div class="step-title">Premium Sourcing</div>
+        <div class="step-desc">Leverage our trusted mill network for curated fabrics — from sustainable organic cottons to high-performance technical textiles.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-bubble"><div class="step-num">3</div></div>
+        <div class="step-title">Precision Production</div>
+        <div class="step-desc">Our skilled teams, supported by modern automated machinery, ensure consistent, high-quality output across your entire order.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-bubble"><div class="step-num">4</div></div>
+        <div class="step-title">Quality Assurance</div>
+        <div class="step-desc">In-line and final inspections guarantee that only garments meeting our — and your — strict standards are shipped to you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-inner">
+      <div class="why-left reveal">
+        <div class="section-label" style="--gold:#E8A000;">04 — Why Golden Shine</div>
+        <h2 class="section-title">We don't just manufacture. We help <em>brands grow.</em></h2>
+        <p>With years of experience and an unwavering commitment to quality, we make the production process simple, transparent, and dependable — whether you're launching your first collection or scaling into global markets.</p>
+        <a href="#cta" class="btn-primary" style="margin-top:40px; display:inline-flex;">
+          Partner With Us
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="why-grid reveal reveal-delay-1">
+        <div class="why-item">
+          <div class="why-item-icon">📦</div>
+          <div class="why-item-title">Low MOQ, High Flexibility</div>
+          <div class="why-item-desc">Starting from 300–500 units per style. Launch confidently without overcommitting inventory.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🎨</div>
+          <div class="why-item-title">Full Customization</div>
+          <div class="why-item-desc">Fabrics, patterns, embroidery, printing, and private labeling — your vision, fully realized.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🔍</div>
+          <div class="why-item-title">Strict Quality Control</div>
+          <div class="why-item-desc">Every piece thoroughly inspected. Only top-tier craftsmanship leaves our factory floor.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">⚡</div>
+          <div class="why-item-title">Fast Turnaround</div>
+          <div class="why-item-desc">Streamlined production allows efficient timelines, even for complex customized orders.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">💰</div>
+          <div class="why-item-title">Competitive Pricing</div>
+          <div class="why-item-desc">Factory-direct pricing without compromising on material quality or finishing standards.</div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🌍</div>
+          <div class="why-item-title">Global Shipping</div>
+          <div class="why-item-desc">Air or sea logistics handled end-to-end. Your order delivered safely, on time, anywhere.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-inner">
+    <div class="clients-header reveal">
+      <div class="section-label" style="justify-content:center;">05 — Trusted By</div>
+      <h2 class="section-title">Brands that <em>trust</em> Golden Shine.</h2>
+    </div>
+    <div class="clients-logos reveal reveal-delay-1">
+      <div class="client-logo">
+        <div class="client-logo-text" style="font-style:italic; font-size:22px;">bound</div>
+      </div>
+      <div class="client-logo">
+        <div class="client-logo-text" style="letter-spacing:0.12em; font-size:14px;">SISTERHOOD</div>
+      </div>
+      <div class="client-logo">
+        <div class="client-logo-text" style="letter-spacing:-0.02em; font-size:15px;">caratiga ★★★★★</div>
+      </div>
+      <div class="client-logo">
+        <div class="client-logo-text" style="font-weight:900; font-size:22px; letter-spacing:-0.04em;">boohoo</div>
+      </div>
+      <div class="client-logo">
+        <div class="client-logo-text" style="font-size:13px; letter-spacing:0.05em;">NEON<br>ROSE</div>
+      </div>
+      <div class="client-logo">
+        <div class="client-logo-text" style="font-size:12px; letter-spacing:0.15em;">NATIVE YOUTH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTORIES -->
+<section id="factories">
+  <div class="section-inner">
+    <div class="factories-header">
+      <div class="reveal">
+        <div class="section-label">06 — Global Production</div>
+        <h2 class="section-title">Two factories. <em>One standard.</em></h2>
+      </div>
+      <p class="reveal reveal-delay-1">Our manufacturing capability spans China and Cambodia, enabling us to balance premium craftsmanship with scalable production capacity — boutique or bulk, we deliver with the same precision.</p>
+    </div>
+    <div class="factory-cards">
+      <div class="factory-card reveal">
+        <div class="factory-card-accent"></div>
+        <div class="factory-card-flag">🇨🇳</div>
+        <div class="factory-card-country">Flagship Facility</div>
+        <div class="factory-card-title">Guangdong, China</div>
+        <div class="factory-card-desc">Our flagship facility is the heart of Golden Shine's operations. Skilled teams specialize in premium woven garments, knitwear, and technical outerwear — backed by advanced production technology and rigorous quality control. Focused on precision, sampling, and small-to-medium batch production.</div>
+        <div class="factory-tags">
+          <span class="factory-tag">Sampling</span>
+          <span class="factory-tag">Premium Wovens</span>
+          <span class="factory-tag">Knitwear</span>
+          <span class="factory-tag">Small-Mid Batch</span>
+        </div>
+      </div>
+      <div class="factory-card reveal reveal-delay-1">
+        <div class="factory-card-accent"></div>
+        <div class="factory-card-flag">🇰🇭</div>
+        <div class="factory-card-country">Scale Facility</div>
+        <div class="factory-card-title">Phnom Penh, Cambodia</div>
+        <div class="factory-card-desc">Employing over 500 skilled workers, our Cambodia facility is the hub for large-scale apparel manufacturing. Modern equipment and efficient production lines make it optimized for bulk orders, competitive lead times, and cost-effective manufacturing — all while upholding our signature quality standards.</div>
+        <div class="factory-tags">
+          <span class="factory-tag">500+ Workers</span>
+          <span class="factory-tag">Bulk Orders</span>
+          <span class="factory-tag">Fast Lead Times</span>
+          <span class="factory-tag">Cost-Effective</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="cta-tag">Ready to Build Something Great?</div>
+      <h2 class="cta-headline">Let's bring your<br><em>collection to life.</em></h2>
+      <p class="cta-sub">Whether you're launching a new brand or scaling an established one — reach out and let's start the conversation.</p>
+      <div class="cta-actions">
+        <a href="mailto:josephine.li@goldenshine.net.cn" class="btn-primary">
+          Email Us Directly
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="http://www.goldenshine.net.cn" target="_blank" class="btn-ghost" style="color:var(--text); border-color:rgba(0,0,0,0.15);">Visit Website</a>
+      </div>
+      <div class="contact-strip">
+        <a href="tel:+8675726666586" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px; color:#aaa;">Phone</div>
+            +86 757 2666 6586
+          </div>
+        </a>
+        <a href="mailto:josephine.li@goldenshine.net.cn" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px; color:#aaa;">Email</div>
+            josephine.li@goldenshine.net.cn
+          </div>
+        </a>
+        <a href="mailto:abid.imtiaz@goldenshine.net.cn" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px; color:#aaa;">Email</div>
+            abid.imtiaz@goldenshine.net.cn
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px; color:#aaa;">Address</div>
+            6F Block 6A, Success Hightech Park, Foshan, Guangdong
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-text">Golden <span>Shine</span> Limited</div>
+      <div class="footer-tagline">Premium Apparel Manufacturing · Guangdong, China</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#factories">Factories</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#cta">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Guangdong Golden Shine Limited. All rights reserved.</div>
+    <div class="footer-address">www.goldenshine.net.cn · Foshan, Guangdong, China</div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Nav color on scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    nav.style.height = '60px';
+    nav.style.background = 'rgba(10,10,10,0.97)';
+  } else {
+    nav.style.height = '72px';
+    nav.style.background = 'rgba(10,10,10,0.92)';
+  }
+});
+</script>
+</body>
+</html>
